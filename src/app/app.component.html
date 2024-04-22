@@ -1,0 +1,51 @@
+<main>
+  <h1>Inventory</h1>
+  <p>
+    <span id="total">{{ units() }}</span> units in stock, {{ low().length }} to reorder
+    <label
+      ><input type="checkbox" [checked]="lowOnly()" (change)="lowOnly.set(!lowOnly())" /> Low stock
+      only</label
+    >
+  </p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Item</th>
+          <th>Stock</th>
+          <th>Reorder at</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of rows(); track item.sku) {
+          <tr [class.low]="item.qty <= item.reorderAt">
+            <td>
+              <code>{{ item.sku }}</code>
+            </td>
+            <td>{{ item.name }}</td>
+            <td class="stock">
+              <button (click)="adjust(item.sku, -1)" [attr.aria-label]="'Remove one ' + item.name">−</button>
+              <output>{{ item.qty }}</output>
+              <button (click)="adjust(item.sku, 1)" [attr.aria-label]="'Add one ' + item.name">+</button>
+            </td>
+            <td>{{ item.reorderAt }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4">Nothing is low on stock.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <form (ngSubmit)="add()">
+    <input name="sku" [(ngModel)]="draft.sku" placeholder="SKU" aria-label="SKU" />
+    <input name="name" [(ngModel)]="draft.name" placeholder="Item name" aria-label="Item name" />
+    <input name="reorderAt" type="number" min="0" [(ngModel)]="draft.reorderAt" aria-label="Reorder level" />
+    <button>Add item</button>
+  </form>
+  @if (error) {
+    <p class="error" role="alert">{{ error }}</p>
+  }
+</main>

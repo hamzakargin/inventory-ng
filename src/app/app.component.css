@@ -1,0 +1,86 @@
+main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  color: #5a6679;
+}
+p label {
+  margin-left: auto;
+}
+.scroll {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #dde3ea;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border-bottom: 1px solid #edf0f4;
+  white-space: nowrap;
+}
+th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #5a6679;
+}
+.low {
+  background: #fdf3e4;
+}
+.stock button {
+  border: 1px solid #ccd5e0;
+  background: #fff;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+output {
+  display: inline-block;
+  min-width: 2.4rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+form {
+  display: grid;
+  grid-template-columns: 7rem 1fr 5rem auto;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+form input {
+  border: 1px solid #ccd5e0;
+  border-radius: 4px;
+  padding: 0.55rem;
+  font: inherit;
+  min-width: 0;
+}
+form button {
+  border: 0;
+  border-radius: 4px;
+  padding: 0.55rem 1rem;
+  background: #3b6ea5;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.error {
+  color: #b4533f;
+}
+@media (max-width: 520px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
